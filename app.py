@@ -22,33 +22,37 @@ def error_test(name):
     return "<h3>Heyyy Its cool Bro</h4>"
 # --------------------------fteching data from form and show on html -----------------------------
 
-@app.route('/form_fetch')
-def form_fetch_data():
-    return render_template('form_fetch.html')
-import os
-@app.route('/sucess_form_data', methods=['POST','GET'])
-def form_fetch_result():
-    if request.method == 'POST':
-        result = request.form
-        f = request.files['file1']
-        filename = f.filename
-        file_path = os.path.join('static/uploads',filename)
-        f.save(file_path)
-    return render_template('form_Result.html', result=result , image_name=filename)
+# @app.route('/form_fetch')
+# def form_fetch_data():
+#     return render_template('form_fetch.html')
+# import os
+# @app.route('/sucess_form_data', methods=['POST','GET'])
+# def form_fetch_result():
+#     if request.method == 'POST':
+#         result = request.form
+#         f = request.files['file1']
+#         filename = f.filename
+#         file_path = os.path.join('static/uploads',filename)
+#         f.save(file_path)
+#     return render_template('form_Result.html', result=result , image_name=filename)
 
 
 @app.route('/login')
 def login():
     return render_template('user_login.html')
 
-@app.route('/login_sucessfull',methods=['GET','POST'])
+@app.route('/login_sucessfull',methods=['GET'])
 def login_sucessfull():
     error = None
-    if request.method == "POST":
-        if request.form['username'] != 'admin':
-            error = "invalid credential"
-        else:
-            flash("you are login sucessfully")
+    uname = request.args.get('username')
+    password = request.args.get('pass')
+    if uname == "user" and password == "user123":
+        flash("you are logged in")
+        return render_template('user_msg.html',name=uname)
+    else:
+        # abort(401)
+        error = 'invalid credentials'
+        return render_template('user_login.html',error=error)
 
 if __name__ == "__main__":
    app.run(debug=True)
